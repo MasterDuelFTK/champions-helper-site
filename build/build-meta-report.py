@@ -533,7 +533,8 @@ def build_report(at, days, top):
     body.append('<div class="meta-sum">'
                 f'<div><small>시즌</small><b>{esc(season)}</b></div>'
                 f'<div><small>집계 구간 (KST)</small><b style="font-size:.95rem">{esc(period)}</b></div>'
-                f'<div><small>집계 대상</small><b>{n}종 · 스냅샷 {len(series)}개</b></div>'
+                f'<div><small>집계 대상</small><b style="font-size:.95rem"><span style="white-space:nowrap">{n}종</span> · '
+                f'<span style="white-space:nowrap">스냅샷 {len(series)}개</span></b></div>'  # 212차: '개'만 줄바꿈되던 것 방지
                 f'<div><small>싱글 1위</small><b>{r.mon(s_top1) if s_top1 else "－"}</b></div>'
                 f'<div><small>더블 1위</small><b>{r.mon(d_top1) if d_top1 else "－"}</b></div>'
                 f'<div><small>싱글 최다 상승</small><b>{(r.mon(s_r[0]) + " " + dcell(s_r[2])) if s_r else "－"}</b></div>'
