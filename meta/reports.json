@@ -1,5 +1,18 @@
 [
  {
+  "slug": "2026-w50",
+  "date": "2026-12-09",
+  "season": "Season M-9",
+  "period": "시즌 개막 → 2026-12-09 21:15",
+  "label": "12월 2주차",
+  "year": 2026,
+  "singles_top1": "누리레느",
+  "doubles_top1": "고릴타",
+  "singles_riser": null,
+  "doubles_riser": null,
+  "snapshots": 1
+ },
+ {
   "slug": "2026-w49",
   "date": "2026-11-30",
   "season": "Season M-8",
