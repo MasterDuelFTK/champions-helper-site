@@ -83,6 +83,9 @@ function newSide() {
     misc: 1.0,
     screen: 0,
     tailwind: false,
+    // 212차 — 특성 상태 토글(타오르는불꽃 불꽃위력업 / 슬로스타트). 해당 특성일 때만 화면에 생긴다.
+    flashFire: false,
+    slowStart: false,
   };
 }
 
@@ -420,6 +423,8 @@ function renderSide(side) {
       </div>
     </div>
 
+    <div class="row inline" id="${side}AbilState" style="display:none"></div>
+
     <details class="fold" id="${side}TypeFold"${d.types.length ? ' open' : ''}>
       <summary>타입 변경 ${d.types.length ? `— ${d.types.map((t) => koType(t)).join(' / ')}` : '(안 함)'}</summary>
       <div class="chips" id="${side}TypeChips" style="margin-top:6px">${
@@ -437,6 +442,7 @@ function renderSide(side) {
   `;
 
   wireSide(side);
+  paintAbilState(side);
   if (sp) { renderStatTable(side); refreshDescs(side); }
 }
 
@@ -477,6 +483,7 @@ function wireSide(side) {
       d.ability = null;
       d.abilityExplicit = false;
       d.hp = 1.0;
+      d.flashFire = false; d.slowStart = false;   // 212차 — 판 중 상태는 그 마리에 붙는다
       if (side === 'opp') { applyAssumption(false); }
       renderSide(side);
       recalc();
@@ -488,7 +495,7 @@ function wireSide(side) {
   abilIn.oninput = () => {
     d.ability = abilIn.value.trim() || null;
     d.abilityExplicit = !!d.ability;   // 비우면 다시 자동(메가면 메가 특성)으로 돌아간다
-    syncAbilChips(side); refreshDescs(side); paintHp(side); recalc();
+    syncAbilChips(side); refreshDescs(side); paintHp(side); paintAbilState(side); recalc();
   };
   host.querySelector(`#${side}AbilChips`)?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-abil]'); if (!b) return;
@@ -496,7 +503,7 @@ function wireSide(side) {
     d.ability = off ? null : b.dataset.abil;
     d.abilityExplicit = !off;
     abilIn.value = effectiveAbility(side);
-    syncAbilChips(side); refreshDescs(side); paintHp(side); recalc();
+    syncAbilChips(side); refreshDescs(side); paintHp(side); paintAbilState(side); recalc();
   });
 
   // 도구 — 드롭다운 + 타이핑 검색
@@ -570,6 +577,24 @@ function wireSide(side) {
       renderSide(side); recalc();
     }
   });
+}
+
+// 212차 — 특성 상태 토글. 판정은 엔진(CalcEngine.ShowFlashFire/ShowSlowStart)과 같은 규칙:
+//   적용 특성이 그 특성이거나 이미 켜져 있거나, (타오르는불꽃 한정) 메가 중인데 원종이 보유(메가히드런 — 메가 후에도 유지).
+function paintAbilState(side) {
+  const host = $(`${side}AbilState`); if (!host) return;
+  const d = S[side];
+  const eff = effectiveAbility(side);
+  const base = speciesOf(side);
+  const showFF = d.flashFire || eff === '타오르는불꽃' || (!!d.mega && !!base && (base.abilities || []).includes('타오르는불꽃'));
+  const showSS = d.slowStart || eff === '슬로스타트';
+  const lab = (id, on, text) => `<div><label style="display:flex;align-items:center;gap:5px;font-size:11px;margin:0;color:${on ? '#FFEE00' : 'var(--muted)'}">
+      <input type="checkbox" id="${id}"${on ? ' checked' : ''}> ${text}</label></div>`;
+  host.innerHTML = (showFF ? lab(`${side}FF`, d.flashFire, '타오르는불꽃 발동 — 불꽃 ×1.5 (메가진화해도 유지)') : '')
+                 + (showSS ? lab(`${side}SS`, d.slowStart, '슬로스타트 발동 중 — 공격·스피드 ½') : '');
+  host.style.display = (showFF || showSS) ? '' : 'none';
+  $(`${side}FF`)?.addEventListener('change', (e) => { d.flashFire = e.target.checked; paintAbilState(side); recalc(); });
+  $(`${side}SS`)?.addEventListener('change', (e) => { d.slowStart = e.target.checked; paintAbilState(side); recalc(); });
 }
 
 function syncAbilChips(side) {
@@ -768,7 +793,7 @@ function applyAssumption(force) {
   if (a.moves && a.moves.length) {
     d.moves = [0, 1, 2, 3].map((i) => (a.moves[i] ? a.moves[i].ko : ''));
   }
-  if (force) { d.stages = [0, 0, 0, 0, 0]; d.status = 'None'; d.types = []; d.misc = 1.0; d.hp = 1.0; }
+  if (force) { d.stages = [0, 0, 0, 0, 0]; d.status = 'None'; d.types = []; d.misc = 1.0; d.hp = 1.0; d.flashFire = false; d.slowStart = false; }
 
   if (!force) renderSide('opp');
 }
@@ -782,6 +807,7 @@ function sideDto(side) {
     evs: d.evs, mults: d.mults, stages: d.stages,
     status: d.status, types: d.types, hp: d.hp, mega: d.mega,
     moves: d.moves, misc: d.misc, screen: d.screen, tailwind: d.tailwind,
+    flashFire: d.flashFire, slowStart: d.slowStart,   // 212차
   };
 }
 

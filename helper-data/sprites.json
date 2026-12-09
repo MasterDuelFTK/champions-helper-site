@@ -2056,6 +2056,42 @@
       "dHash": "0b3b0f0f06320e00"
     },
     {
+      "dexId": 326,
+      "formKey": "default",
+      "nameKo": "피그킹",
+      "displayName": "피그킹",
+      "iconFile": "0326_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/a/a5/Menu_Champs_0326.png",
+      "dHash": "1b1311194e0b1b00"
+    },
+    {
+      "dexId": 326,
+      "formKey": "defaultShiny",
+      "nameKo": "피그킹",
+      "displayName": "피그킹",
+      "iconFile": "0326_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/0/04/Menu_Champs_0326_shiny.png",
+      "dHash": "1b1311194e0b1b00"
+    },
+    {
+      "dexId": 330,
+      "formKey": "default",
+      "nameKo": "플라이곤",
+      "displayName": "플라이곤",
+      "iconFile": "0330_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/a/ad/Menu_Champs_0330.png",
+      "dHash": "16164b465333060c"
+    },
+    {
+      "dexId": 330,
+      "formKey": "defaultShiny",
+      "nameKo": "플라이곤",
+      "displayName": "플라이곤",
+      "iconFile": "0330_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/1/19/Menu_Champs_0330_shiny.png",
+      "dHash": "161677465d31060c"
+    },
+    {
       "dexId": 334,
       "formKey": "default",
       "nameKo": "파비코리",
@@ -2090,6 +2126,42 @@
       "iconFile": "0334_mega_shiny.png",
       "iconUrl": "https://archives.bulbagarden.net/media/upload/3/3c/Menu_CP_0334-Mega_shiny.png",
       "dHash": "0c0c0c0c1f6d4d1d"
+    },
+    {
+      "dexId": 335,
+      "formKey": "default",
+      "nameKo": "쟝고",
+      "displayName": "쟝고",
+      "iconFile": "0335_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/3/30/Menu_Champs_0335.png",
+      "dHash": "0a1319133a2e1e14"
+    },
+    {
+      "dexId": 335,
+      "formKey": "defaultShiny",
+      "nameKo": "쟝고",
+      "displayName": "쟝고",
+      "iconFile": "0335_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/f/f4/Menu_Champs_0335_shiny.png",
+      "dHash": "0a1319131a2e1e14"
+    },
+    {
+      "dexId": 336,
+      "formKey": "default",
+      "nameKo": "세비퍼",
+      "displayName": "세비퍼",
+      "iconFile": "0336_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/9/9f/Menu_Champs_0336.png",
+      "dHash": "060f1f5567263030"
+    },
+    {
+      "dexId": 336,
+      "formKey": "defaultShiny",
+      "nameKo": "세비퍼",
+      "displayName": "세비퍼",
+      "iconFile": "0336_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/b/bc/Menu_Champs_0336_shiny.png",
+      "dHash": "060f1b5767263030"
     },
     {
       "dexId": 350,
@@ -2180,6 +2252,24 @@
       "iconFile": "0351_form03_shiny.png",
       "iconUrl": "https://archives.bulbagarden.net/media/upload/c/c3/Menu_CP_0351-Sunny_shiny.png",
       "dHash": "080e1617170e0e00"
+    },
+    {
+      "dexId": 352,
+      "formKey": "default",
+      "nameKo": "켈리몬",
+      "displayName": "켈리몬",
+      "iconFile": "0352_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/a/a8/Menu_Champs_0352.png",
+      "dHash": "0616370b0b0b0300"
+    },
+    {
+      "dexId": 352,
+      "formKey": "defaultShiny",
+      "nameKo": "켈리몬",
+      "displayName": "켈리몬",
+      "iconFile": "0352_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/5/5a/Menu_Champs_0352_shiny.png",
+      "dHash": "0616370b0b0b0300"
     },
     {
       "dexId": 354,
@@ -2414,6 +2504,132 @@
       "iconFile": "0376_mega_shiny.png",
       "iconUrl": "https://archives.bulbagarden.net/media/upload/7/78/Menu_CP_0376-Mega_shiny.png",
       "dHash": "70b1312d2f333361"
+    },
+    {
+      "dexId": 377,
+      "formKey": "default",
+      "nameKo": "레지락",
+      "displayName": "레지락",
+      "iconFile": "0377_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/0/07/Menu_Champs_0377.png",
+      "dHash": "17074f0b3b331610"
+    },
+    {
+      "dexId": 377,
+      "formKey": "defaultShiny",
+      "nameKo": "레지락",
+      "displayName": "레지락",
+      "iconFile": "0377_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/c/cd/Menu_Champs_0377_shiny.png",
+      "dHash": "17374f1313471610"
+    },
+    {
+      "dexId": 378,
+      "formKey": "default",
+      "nameKo": "레지아이스",
+      "displayName": "레지아이스",
+      "iconFile": "0378_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/4/41/Menu_Champs_0378.png",
+      "dHash": "1616515133360c00"
+    },
+    {
+      "dexId": 378,
+      "formKey": "defaultShiny",
+      "nameKo": "레지아이스",
+      "displayName": "레지아이스",
+      "iconFile": "0378_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/3/32/Menu_Champs_0378_shiny.png",
+      "dHash": "1616515133360c00"
+    },
+    {
+      "dexId": 379,
+      "formKey": "default",
+      "nameKo": "레지스틸",
+      "displayName": "레지스틸",
+      "iconFile": "0379_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/5/5a/Menu_Champs_0379.png",
+      "dHash": "ce4c552767270e00"
+    },
+    {
+      "dexId": 379,
+      "formKey": "defaultShiny",
+      "nameKo": "레지스틸",
+      "displayName": "레지스틸",
+      "iconFile": "0379_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/1/17/Menu_Champs_0379_shiny.png",
+      "dHash": "ce4c552767270e00"
+    },
+    {
+      "dexId": 380,
+      "formKey": "default",
+      "nameKo": "라티아스",
+      "displayName": "라티아스",
+      "iconFile": "0380_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/d/da/Menu_Champs_0380.png",
+      "dHash": "0016070b33610100"
+    },
+    {
+      "dexId": 380,
+      "formKey": "defaultShiny",
+      "nameKo": "라티아스",
+      "displayName": "라티아스",
+      "iconFile": "0380_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/f/f7/Menu_Champs_0380_shiny.png",
+      "dHash": "0016070b33610100"
+    },
+    {
+      "dexId": 380,
+      "formKey": "mega",
+      "nameKo": "메가라티아스",
+      "displayName": "메가라티아스",
+      "iconFile": "0380_mega.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/d/d2/Menu_Champs_0380-Mega.png",
+      "dHash": "0010060b0b030400"
+    },
+    {
+      "dexId": 380,
+      "formKey": "megaShiny",
+      "nameKo": "메가라티아스",
+      "displayName": "메가라티아스",
+      "iconFile": "0380_mega_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/1/1f/Menu_Champs_0380-Mega_shiny.png",
+      "dHash": "0010060b0b030400"
+    },
+    {
+      "dexId": 381,
+      "formKey": "default",
+      "nameKo": "라티오스",
+      "displayName": "라티오스",
+      "iconFile": "0381_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/a/a5/Menu_Champs_0381.png",
+      "dHash": "280c1d191d73c101"
+    },
+    {
+      "dexId": 381,
+      "formKey": "defaultShiny",
+      "nameKo": "라티오스",
+      "displayName": "라티오스",
+      "iconFile": "0381_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/7/70/Menu_Champs_0381_shiny.png",
+      "dHash": "280c1d1b1b73c101"
+    },
+    {
+      "dexId": 381,
+      "formKey": "mega",
+      "nameKo": "메가라티오스",
+      "displayName": "메가라티오스",
+      "iconFile": "0381_mega.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/e/e7/Menu_Champs_0381-Mega.png",
+      "dHash": "0010060b0b030400"
+    },
+    {
+      "dexId": 381,
+      "formKey": "megaShiny",
+      "nameKo": "메가라티오스",
+      "displayName": "메가라티오스",
+      "iconFile": "0381_mega_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/3/35/Menu_Champs_0381-Mega_shiny.png",
+      "dHash": "0010060b0b030400"
     },
     {
       "dexId": 389,
@@ -2920,6 +3136,24 @@
       "dHash": "336676733b1e0c00"
     },
     {
+      "dexId": 474,
+      "formKey": "default",
+      "nameKo": "폴리곤Z",
+      "displayName": "폴리곤Z",
+      "iconFile": "0474_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/d/db/Menu_Champs_0474.png",
+      "dHash": "10101c0f2b0e0c10"
+    },
+    {
+      "dexId": 474,
+      "formKey": "defaultShiny",
+      "nameKo": "폴리곤Z",
+      "displayName": "폴리곤Z",
+      "iconFile": "0474_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/b/b0/Menu_Champs_0474_shiny.png",
+      "dHash": "10181c0f0f0e0c10"
+    },
+    {
       "dexId": 475,
       "formKey": "default",
       "nameKo": "엘레이드",
@@ -3098,6 +3332,60 @@
       "iconFile": "0479_rotomWash_shiny.png",
       "iconUrl": "https://archives.bulbagarden.net/media/upload/1/1b/Menu_CP_0479-Wash_shiny.png",
       "dHash": "00000b0f0e0c0000"
+    },
+    {
+      "dexId": 485,
+      "formKey": "default",
+      "nameKo": "히드런",
+      "displayName": "히드런",
+      "iconFile": "0485_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/9/96/Menu_Champs_0485.png",
+      "dHash": "18396d1b1b0e0000"
+    },
+    {
+      "dexId": 485,
+      "formKey": "defaultShiny",
+      "nameKo": "히드런",
+      "displayName": "히드런",
+      "iconFile": "0485_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/5/52/Menu_Champs_0485_shiny.png",
+      "dHash": "18390d3b3b0e0000"
+    },
+    {
+      "dexId": 485,
+      "formKey": "mega",
+      "nameKo": "메가히드런",
+      "displayName": "메가히드런",
+      "iconFile": "0485_mega.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/f/f0/Menu_Champs_0485-Mega.png",
+      "dHash": "715b591b1f4e7840"
+    },
+    {
+      "dexId": 485,
+      "formKey": "megaShiny",
+      "nameKo": "메가히드런",
+      "displayName": "메가히드런",
+      "iconFile": "0485_mega_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/7/74/Menu_Champs_0485-Mega_shiny.png",
+      "dHash": "3159191b1f4e7840"
+    },
+    {
+      "dexId": 486,
+      "formKey": "default",
+      "nameKo": "레지기가스",
+      "displayName": "레지기가스",
+      "iconFile": "0486_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/b/b2/Menu_Champs_0486.png",
+      "dHash": "6737212b16160000"
+    },
+    {
+      "dexId": 486,
+      "formKey": "defaultShiny",
+      "nameKo": "레지기가스",
+      "displayName": "레지기가스",
+      "iconFile": "0486_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/d/d0/Menu_Champs_0486_shiny.png",
+      "dHash": "2777692b2e060000"
     },
     {
       "dexId": 497,
@@ -3712,6 +4000,24 @@
       "dHash": "264f262621654d4c"
     },
     {
+      "dexId": 615,
+      "formKey": "default",
+      "nameKo": "프리지오",
+      "displayName": "프리지오",
+      "iconFile": "0615_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/c/c4/Menu_Champs_0615.png",
+      "dHash": "310f071313230e0c"
+    },
+    {
+      "dexId": 615,
+      "formKey": "defaultShiny",
+      "nameKo": "프리지오",
+      "displayName": "프리지오",
+      "iconFile": "0615_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/3/3b/Menu_Champs_0615_shiny.png",
+      "dHash": "310f0f1b33230e0c"
+    },
+    {
       "dexId": 618,
       "formKey": "default",
       "nameKo": "메더",
@@ -3818,6 +4124,60 @@
       "iconFile": "0637_default_shiny.png",
       "iconUrl": "https://archives.bulbagarden.net/media/upload/c/c7/Menu_CP_0637_shiny.png",
       "dHash": "01110d091b0b1931"
+    },
+    {
+      "dexId": 638,
+      "formKey": "default",
+      "nameKo": "코바르온",
+      "displayName": "코바르온",
+      "iconFile": "0638_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/9/94/Menu_Champs_0638.png",
+      "dHash": "06160e1e0e06060e"
+    },
+    {
+      "dexId": 638,
+      "formKey": "defaultShiny",
+      "nameKo": "코바르온",
+      "displayName": "코바르온",
+      "iconFile": "0638_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/1/1a/Menu_Champs_0638_shiny.png",
+      "dHash": "06160e1e0e06060e"
+    },
+    {
+      "dexId": 639,
+      "formKey": "default",
+      "nameKo": "테라키온",
+      "displayName": "테라키온",
+      "iconFile": "0639_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/7/7e/Menu_Champs_0639.png",
+      "dHash": "394b5b191b071e00"
+    },
+    {
+      "dexId": 639,
+      "formKey": "defaultShiny",
+      "nameKo": "테라키온",
+      "displayName": "테라키온",
+      "iconFile": "0639_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/8/80/Menu_Champs_0639_shiny.png",
+      "dHash": "394b4b691b071e00"
+    },
+    {
+      "dexId": 640,
+      "formKey": "default",
+      "nameKo": "비리디온",
+      "displayName": "비리디온",
+      "iconFile": "0640_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/9/95/Menu_Champs_0640.png",
+      "dHash": "0e0e16121e060737"
+    },
+    {
+      "dexId": 640,
+      "formKey": "defaultShiny",
+      "nameKo": "비리디온",
+      "displayName": "비리디온",
+      "iconFile": "0640_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/2/24/Menu_Champs_0640_shiny.png",
+      "dHash": "060e0e0e06060733"
     },
     {
       "dexId": 652,
@@ -6322,6 +6682,42 @@
       "dHash": "0603090d0c0e1794"
     },
     {
+      "dexId": 894,
+      "formKey": "default",
+      "nameKo": "레지에레키",
+      "displayName": "레지에레키",
+      "iconFile": "0894_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/a/a7/Menu_Champs_0894.png",
+      "dHash": "0000e4664b1e0000"
+    },
+    {
+      "dexId": 894,
+      "formKey": "defaultShiny",
+      "nameKo": "레지에레키",
+      "displayName": "레지에레키",
+      "iconFile": "0894_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/f/f9/Menu_Champs_0894_shiny.png",
+      "dHash": "0000e4660b1e0000"
+    },
+    {
+      "dexId": 895,
+      "formKey": "default",
+      "nameKo": "레지드래고",
+      "displayName": "레지드래고",
+      "iconFile": "0895_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/2/2b/Menu_Champs_0895.png",
+      "dHash": "4d6d031317060600"
+    },
+    {
+      "dexId": 895,
+      "formKey": "defaultShiny",
+      "nameKo": "레지드래고",
+      "displayName": "레지드래고",
+      "iconFile": "0895_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/a/a6/Menu_Champs_0895_shiny.png",
+      "dHash": "4d6d031317060600"
+    },
+    {
       "dexId": 899,
       "formKey": "default",
       "nameKo": "신비록",
@@ -6718,6 +7114,24 @@
       "dHash": "272b03030d070300"
     },
     {
+      "dexId": 945,
+      "formKey": "default",
+      "nameKo": "태깅구르",
+      "displayName": "태깅구르",
+      "iconFile": "0945_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/5/57/Menu_Champs_0945.png",
+      "dHash": "0e0e27332b670000"
+    },
+    {
+      "dexId": 945,
+      "formKey": "defaultShiny",
+      "nameKo": "태깅구르",
+      "displayName": "태깅구르",
+      "iconFile": "0945_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/c/cf/Menu_Champs_0945_shiny.png",
+      "dHash": "0e0e2f3323670000"
+    },
+    {
       "dexId": 952,
       "formKey": "default",
       "nameKo": "스코빌런",
@@ -6896,6 +7310,114 @@
       "iconFile": "0972_default_shiny.png",
       "iconUrl": "https://archives.bulbagarden.net/media/upload/f/f8/Menu_CP_0972_shiny.png",
       "dHash": "0d6e63854f2ea604"
+    },
+    {
+      "dexId": 973,
+      "formKey": "default",
+      "nameKo": "꼬이밍고",
+      "displayName": "꼬이밍고",
+      "iconFile": "0973_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/f/f6/Menu_Champs_0973.png",
+      "dHash": "0c081c0c06060604"
+    },
+    {
+      "dexId": 973,
+      "formKey": "defaultShiny",
+      "nameKo": "꼬이밍고",
+      "displayName": "꼬이밍고",
+      "iconFile": "0973_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/d/df/Menu_Champs_0973_shiny.png",
+      "dHash": "0c081c0606060604"
+    },
+    {
+      "dexId": 977,
+      "formKey": "default",
+      "nameKo": "어써러셔",
+      "displayName": "어써러셔",
+      "iconFile": "0977_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/b/b7/Menu_Champs_0977.png",
+      "dHash": "00030b033b0f4b00"
+    },
+    {
+      "dexId": 977,
+      "formKey": "defaultShiny",
+      "nameKo": "어써러셔",
+      "displayName": "어써러셔",
+      "iconFile": "0977_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/8/8d/Menu_Champs_0977_shiny.png",
+      "dHash": "00030b9b8d734b00"
+    },
+    {
+      "dexId": 978,
+      "formKey": "default",
+      "nameKo": "싸리용",
+      "displayName": "싸리용",
+      "iconFile": "0978_default.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/f/f5/Menu_Champs_0978.png",
+      "dHash": "2b3b1e1b0f080000"
+    },
+    {
+      "dexId": 978,
+      "formKey": "defaultShiny",
+      "nameKo": "싸리용",
+      "displayName": "싸리용",
+      "iconFile": "0978_default_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/d/dc/Menu_Champs_0978_shiny.png",
+      "dHash": "3b1b0e0f0f080000"
+    },
+    {
+      "dexId": 978,
+      "formKey": "mega",
+      "nameKo": "메가싸리용",
+      "displayName": "메가싸리용",
+      "iconFile": "0978_mega.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/8/8f/Menu_Champs_0978-Mega.png",
+      "dHash": "4f49736766600000"
+    },
+    {
+      "dexId": 978,
+      "formKey": "megaShiny",
+      "nameKo": "메가싸리용",
+      "displayName": "메가싸리용",
+      "iconFile": "0978_mega_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/3/3d/Menu_Champs_0978-Mega_shiny.png",
+      "dHash": "4f47163f76600000"
+    },
+    {
+      "dexId": 978,
+      "formKey": "form01",
+      "nameKo": "싸리용",
+      "displayName": "싸리용(늘어진 모습)",
+      "iconFile": "0978_form01.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/b/bf/Menu_Champs_0978-Droopy.png",
+      "dHash": "3b1b0e0f07180000"
+    },
+    {
+      "dexId": 978,
+      "formKey": "form01Shiny",
+      "nameKo": "싸리용",
+      "displayName": "싸리용(늘어진 모습)",
+      "iconFile": "0978_form01_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/6/68/Menu_Champs_0978-Droopy_shiny.png",
+      "dHash": "3b3317130b0c0000"
+    },
+    {
+      "dexId": 978,
+      "formKey": "form02",
+      "nameKo": "싸리용",
+      "displayName": "싸리용(뻗은 모습)",
+      "iconFile": "0978_form02.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/b/b8/Menu_Champs_0978-Stretchy.png",
+      "dHash": "2b1307130f0c0000"
+    },
+    {
+      "dexId": 978,
+      "formKey": "form02Shiny",
+      "nameKo": "싸리용",
+      "displayName": "싸리용(뻗은 모습)",
+      "iconFile": "0978_form02_shiny.png",
+      "iconUrl": "https://archives.bulbagarden.net/media/upload/9/95/Menu_Champs_0978-Stretchy_shiny.png",
+      "dHash": "3f0f0e030f080000"
     },
     {
       "dexId": 979,

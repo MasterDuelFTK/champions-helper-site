@@ -16155,7 +16155,8 @@
       "weightHg": 400,
       "abilities": [
         "torrent",
-        "protean"
+        "protean",
+        "battle-bond"
       ],
       "isMegaForm": false,
       "megaBaseSpeciesId": null
@@ -27035,6 +27036,98 @@
       ],
       "isMegaForm": true,
       "megaBaseSpeciesId": 998
+    },
+    {
+      "id": -10062,
+      "nameKo": "메가라티아스",
+      "nameEn": "latias-mega",
+      "types": [
+        "DRAGON",
+        "PSYCHIC"
+      ],
+      "baseStats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 120,
+        "spa": 140,
+        "spd": 150,
+        "spe": 110
+      },
+      "weightHg": 520,
+      "abilities": [
+        "levitate"
+      ],
+      "isMegaForm": true,
+      "megaBaseSpeciesId": 380
+    },
+    {
+      "id": -10063,
+      "nameKo": "메가라티오스",
+      "nameEn": "latios-mega",
+      "types": [
+        "DRAGON",
+        "PSYCHIC"
+      ],
+      "baseStats": {
+        "hp": 80,
+        "atk": 130,
+        "def": 100,
+        "spa": 160,
+        "spd": 120,
+        "spe": 110
+      },
+      "weightHg": 700,
+      "abilities": [
+        "levitate"
+      ],
+      "isMegaForm": true,
+      "megaBaseSpeciesId": 381
+    },
+    {
+      "id": -20485,
+      "nameKo": "메가히드런",
+      "nameEn": "heatran-mega",
+      "types": [
+        "FIRE",
+        "STEEL"
+      ],
+      "baseStats": {
+        "hp": 91,
+        "atk": 120,
+        "def": 106,
+        "spa": 175,
+        "spd": 141,
+        "spe": 67
+      },
+      "weightHg": 5700,
+      "abilities": [
+        "water-compaction"
+      ],
+      "isMegaForm": true,
+      "megaBaseSpeciesId": 485
+    },
+    {
+      "id": -20978,
+      "nameKo": "메가싸리용",
+      "nameEn": "tatsugiri-mega",
+      "types": [
+        "DRAGON",
+        "WATER"
+      ],
+      "baseStats": {
+        "hp": 68,
+        "atk": 65,
+        "def": 90,
+        "spa": 135,
+        "spd": 125,
+        "spe": 92
+      },
+      "weightHg": 80,
+      "abilities": [
+        "special-order"
+      ],
+      "isMegaForm": true,
+      "megaBaseSpeciesId": 978
     }
   ],
   "moves": [
@@ -28791,7 +28884,7 @@
       "type": "NORMAL",
       "category": "STATUS",
       "power": 0,
-      "accuracy": 85,
+      "accuracy": 100,
       "priority": 0,
       "pp": 40,
       "flags": [
@@ -29693,14 +29786,14 @@
       "type": "ROCK",
       "category": "PHYSICAL",
       "power": 75,
-      "accuracy": 90,
+      "accuracy": 95,
       "priority": 0,
       "pp": 10,
       "flags": [
         "Secondary"
       ],
       "statChanges": [],
-      "effectChance": 30,
+      "effectChance": 20,
       "target": "OPPONENT"
     },
     {
@@ -30603,7 +30696,7 @@
       "type": "STEEL",
       "category": "PHYSICAL",
       "power": 70,
-      "accuracy": 90,
+      "accuracy": 100,
       "priority": 0,
       "pp": 25,
       "flags": [
@@ -32503,7 +32596,7 @@
       "type": "STEEL",
       "category": "STATUS",
       "power": 0,
-      "accuracy": 85,
+      "accuracy": 100,
       "priority": 0,
       "pp": 40,
       "flags": [
@@ -36091,7 +36184,7 @@
       "type": "ICE",
       "category": "SPECIAL",
       "power": 60,
-      "accuracy": 90,
+      "accuracy": 100,
       "priority": 0,
       "pp": 10,
       "flags": [],
@@ -43093,7 +43186,7 @@
       "id": 18,
       "nameKo": "타오르는불꽃",
       "nameEn": "flash-fire",
-      "descriptionKo": "불꽃을 받으면 불꽃 기술이 강해진다."
+      "descriptionKo": "불꽃타입 기술의 효과를 받지 않으며, 해당 기술에 맞으면 불꽃위력업 상태가 되어 불꽃타입 기술의 위력이 1.5배가 된다. 메가진화해도 이 상태는 유지된다."
     },
     {
       "id": 19,
@@ -43807,7 +43900,7 @@
       "id": 137,
       "nameKo": "독폭주",
       "nameEn": "toxic-boost",
-      "descriptionKo": "독 상태일 때 물리공격의 위력이 올라간다."
+      "descriptionKo": "독이나 맹독 상태일 때 물리 기술의 위력이 2배가 된다."
     },
     {
       "id": 138,
@@ -44245,7 +44338,7 @@
       "id": 210,
       "nameKo": "유대변화",
       "nameEn": "battle-bond",
-      "descriptionKo": "상대를 쓰러뜨리면 트레이너와의 유대감이 깊어져서 지우개굴닌자로 변한다. 물수리검이 강해진다."
+      "descriptionKo": "공격으로 상대를 쓰러뜨리면 공격, 특수공격, 스피드가 각각 1단계 올라간다. 배틀 중 한 번만 발동한다."
     },
     {
       "id": 211,
@@ -44437,7 +44530,7 @@
       "id": 242,
       "nameKo": "굳건한신념",
       "nameEn": "stalwart",
-      "descriptionKo": "상대의 기술을 끌어모으는 특성이나 기술의 영향을 받지 않는다."
+      "descriptionKo": "기술을 끌어모으는 특성이나 기술의 영향을 무시한다. 상대의 대타출동을 무시하고 기술을 사용할 수 있다."
     },
     {
       "id": 243,
@@ -44870,6 +44963,12 @@
       "nameKo": "파동의방호",
       "nameEn": "aura-guard",
       "descriptionKo": "상대가 사용한 접촉하는 물리 기술로 받는 데미지가 절반이 된다."
+    },
+    {
+      "id": 320,
+      "nameKo": "특상",
+      "nameEn": "special-order",
+      "descriptionKo": "등장 시 특수공격이 1단계 올라간다."
     }
   ],
   "items": [
@@ -56565,10 +56664,10 @@
     },
     {
       "id": 1699,
-      "nameKo": "mirror-herb",
+      "nameKo": "흉내허브",
       "nameEn": "mirror-herb",
       "category": "held-items",
-      "descriptionKo": ""
+      "descriptionKo": "지니게 하면 상대나 같은 편의 능력이 올라갔을 때 그 상승을 한 번 따라 한다."
     },
     {
       "id": 1700,
@@ -60153,6 +60252,20 @@
       "nameEn": "baxcalibrite",
       "category": "mega-stones",
       "descriptionKo": "드닐레이브에게 지니게 하면 배틀할 때 메가진화할 수 있는 신비한 메가스톤의 일종."
+    },
+    {
+      "id": -30485,
+      "nameKo": "히드런나이트",
+      "nameEn": "heatranite",
+      "category": "mega-stones",
+      "descriptionKo": "히드런에게 지니게 하면 배틀할 때 메가진화할 수 있는 신비한 메가스톤의 일종."
+    },
+    {
+      "id": -30978,
+      "nameKo": "싸리용나이트",
+      "nameEn": "tatsugirinite",
+      "category": "mega-stones",
+      "descriptionKo": "싸리용에게 지니게 하면 배틀할 때 메가진화할 수 있는 신비한 메가스톤의 일종."
     }
   ]
 }
