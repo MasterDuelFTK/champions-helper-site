@@ -321,6 +321,13 @@ class R:  # 렌더 컨텍스트
         return f'<span class="sp">{inner}</span>'
 
 
+NO_PREV_NOTE = {
+    "opening": "시즌이 막 바뀌어 지난 시즌과의 비교는 생략합니다. 다음 주 리포트부터 변동을 집계합니다.",
+    "nobase": "데이터 수집 공백으로 비교할 지난주 스냅샷이 없어 변동 항목은 생략합니다.",
+}
+_MODE = {"v": "normal"}
+
+
 def render_format(fmt, cur, prev, A, series_ranks, r):
     P = cur["pokemon"]
     out = []
@@ -339,7 +346,7 @@ def render_format(fmt, cur, prev, A, series_ranks, r):
     out.append("</tbody></table></div>")
 
     if prev is None:
-        out.append('<p class="note">비교할 지난주 스냅샷이 없어 변동 항목은 생략합니다.</p>')
+        out.append(f'<p class="note">{NO_PREV_NOTE.get(_MODE["v"], "비교할 지난주 스냅샷이 없어 변동 항목은 생략합니다.")}</p>')
         return "\n".join(out)
 
     # 2. 급상승 / 급하락
@@ -410,10 +417,26 @@ def fmt_dt(t):
 
 
 def month_week(t):
-    """'9월 4주차' — 월요일 시작 주 기준, 그 달 1일이 낀 주가 1주차."""
-    off = t.replace(day=1).weekday()  # Mon=0
-    wk = (t.day - 1 + off) // 7 + 1
-    return f"{t.month}월 {wk}주차"
+    """('12월 1주차', 2026) — 월요일 시작 주. 그 달 1일이 낀 주가 그 달 1주차.
+
+    달이 바뀌는 주(예: 11/30~12/6)는 새 달 1주차로 센다. 종전 구현은 날짜 자신의 달로만 세서
+    경계 주를 '11월 6주차'처럼 이전 달 5·6주차로 부르고 새 달 1주차가 영영 안 나왔다(212차 수정).
+    연도도 그 주가 속한 달 기준(12/28 주 = 2027년 1월 1주차).
+    """
+    d = t.date() if hasattr(t, "date") else t
+    mon = d - dt.timedelta(days=d.weekday())
+    sun = mon + dt.timedelta(days=6)
+    ref = sun if sun.month != mon.month else mon   # 주 안에 1일이 있으면 새 달
+    first = ref.replace(day=1)
+    wk1 = first - dt.timedelta(days=first.weekday())
+    return f"{ref.month}월 {(mon - wk1).days // 7 + 1}주차", ref.year
+
+
+def season_of(commit):
+    try:
+        return load_at(commit, FILES["singles"]).get("season", "")
+    except RuntimeError:
+        return None
 
 
 def report_name(x):
@@ -431,7 +454,29 @@ def build_report(at, days, top):
         raise SystemExit("기준 시각 이전 스냅샷이 없습니다")
     bh, bt = base
     prev = pick(hist, bt - dt.timedelta(days=days))
+    cur_season = season_of(bh)
+    # 212차 — 시즌 경계·기준 부재 처리. 종전엔 prev 유무만 봐서 ①시즌이 바뀌어도 지난 시즌과 그대로 비교하고
+    # ②데이터 공백(수확 중단)으로 7일 전 스냅샷이 없으면 '시즌 개막'으로 잘못 표기했다.
+    #   - 7일 전 스냅샷이 다른 시즌이면 → 이번 시즌 첫 스냅샷을 기준으로 삼는다(2일 이상 지났을 때만).
+    #     그보다 짧으면 비교 없는 '시즌 개막' 리포트.
+    #   - 7일 전 스냅샷 자체가 없으면 → 가진 가장 오래된 스냅샷이 다른 시즌일 때만 개막, 아니면 '직전 기준 없음'.
+    mode = "normal"
+    if prev and season_of(prev[0]) != cur_season:
+        first_cur = None
+        for h, t in reversed(hist):          # 오래된 것부터
+            if t > prev[1] and t <= bt and season_of(h) == cur_season:
+                first_cur = (h, t)
+                break
+        if first_cur and first_cur[1] <= bt - dt.timedelta(days=2):
+            prev, mode = first_cur, "season_first"
+        else:
+            prev, mode = None, "opening"
+    elif prev is None:
+        older = [(h, t) for h, t in hist if t < bt]
+        mode = "opening" if older and season_of(older[-1][0]) != cur_season else "nobase"
     series = [(h, t) for h, t in hist if (prev is None or t > prev[1]) and t <= bt]
+    if mode in ("opening", "season_first"):
+        series = [(h, t) for h, t in series if season_of(h) == cur_season]
     series.sort(key=lambda x: x[1])
 
     iso = bt.isocalendar()
@@ -460,15 +505,20 @@ def build_report(at, days, top):
                 sr[k].append(snap.get(k, {}).get("rank"))
         per[fmt] = (cur, pv, A, sr)
 
+    _MODE["v"] = mode
     r = R(ko, sprite)
     s_cur = per["singles"][0]
     season = s_cur.get("season", "")
     n = s_cur.get("count", 0)
-    mw = month_week(bt)
+    mw, mw_year = month_week(bt)
     ss = season.replace("Season ", "")
     # 검색어 눈높이(211차): 사람들은 "포챔스" + "9월 4주차"로 검색한다. ISO 주차는 URL 에만 남긴다.
     title = f"포챔스 {mw} 메타 리포트 — 포켓몬 챔피언스 랭크배틀 싱글·더블 순위 변동 (시즌 {ss})"
-    period = f"{fmt_dt(prev[1]) if prev else '시즌 개막'} → {fmt_dt(bt)}"
+    if prev:
+        start = fmt_dt(prev[1]) + (" (시즌 첫 집계)" if mode == "season_first" else "")
+    else:
+        start = "시즌 개막" if mode == "opening" else "직전 기준 없음"
+    period = f"{start} → {fmt_dt(bt)}"
     desc = (f"포챔스(포켓몬 챔피언스) {mw} 메타 리포트. 시즌 {ss} 공식 랭크배틀 사용률 데이터를 자동 집계해 "
             f"{period} KST 기준 싱글·더블 순위 변동, 급상승·급하락, 기술·도구·특성 채용 변화, 조합과 상성을 정리했습니다.")
 
@@ -534,7 +584,7 @@ def build_report(at, days, top):
     io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
 
     entry = {"slug": slug, "date": bt.strftime("%Y-%m-%d"), "season": season, "period": period,
-             "label": mw, "year": bt.year,
+             "label": mw, "year": mw_year,
              "singles_top1": ko.get(s_top1, s_top1), "doubles_top1": ko.get(d_top1, d_top1),
              "singles_riser": (ko.get(s_r[0], s_r[0]) + f" ▲{s_r[2]}") if s_r else None,
              "doubles_riser": (ko.get(d_r[0], d_r[0]) + f" ▲{d_r[2]}") if d_r else None,
@@ -577,6 +627,19 @@ def build_index(entry, shell):
     return len(reports)
 
 
+def relabel():
+    mp = os.path.join(SITE, "meta", "reports.json")
+    reports = json.load(io.open(mp, encoding="utf-8"))
+    for x in reports:
+        lab, yr = month_week(dt.date.fromisoformat(x["date"]))
+        if x.get("label") != lab or x.get("year") != yr:
+            print(f"  {x['slug']}: {x.get('label')} -> {lab} ({yr})")
+            x["label"], x["year"] = lab, yr
+    json.dump(reports, io.open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    reports.sort(key=lambda x: x["slug"], reverse=True)
+    build_index(reports[0], _shell())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--at", help="기준 시각 ISO (기본 지금, 예: 2026-09-21T00:30+09:00)")
@@ -584,7 +647,12 @@ def main():
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--if-missing", action="store_true",
                     help="이번 ISO 주차 리포트가 이미 있으면 아무것도 하지 않는다 (CI 4시간 실행용)")
+    ap.add_argument("--relabel", action="store_true",
+                    help="reports.json 의 주차 라벨을 현행 규칙으로 다시 계산하고 목록 페이지를 재생성한다")
     a = ap.parse_args()
+    if a.relabel:
+        relabel()
+        return
     at = dt.datetime.fromisoformat(a.at).astimezone(KST) if a.at else dt.datetime.now(KST)
     if a.if_missing:
         iso = at.isocalendar()
