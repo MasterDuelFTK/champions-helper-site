@@ -27,6 +27,7 @@ import html
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -318,6 +319,10 @@ class R:  # 렌더 컨텍스트
         inner = f"{img}{name}"
         if link and os.path.isdir(os.path.join(SITE, "pokedex", k)):
             return f'<a class="sp" href="/pokedex/{esc(k)}/">{inner}</a>'
+        if link:
+            # 213차 — 도감 페이지가 아직 없는 포켓몬(신규 시즌 데이터가 리포트보다 늦게 배포된 경우).
+            #   키를 남겨 두면 --relink 가 나중에 도감이 생겼을 때 sprite+링크로 바꿔 준다.
+            return f'<span class="sp" data-k="{esc(k)}">{inner}</span>'
         return f'<span class="sp">{inner}</span>'
 
 
@@ -641,6 +646,40 @@ def relabel():
     build_index(reports[0], _shell())
 
 
+_UNLINKED = re.compile(r'<span class="sp" data-k="([^"]+)">(.*?)</span>', re.S)
+
+
+def relink():
+    """213차 — 기존 리포트에서 도감 페이지가 없어 이름만 남은 포켓몬(data-k)을, 지금 도감이 생겼으면
+    sprite+링크로 바꾼다. 리포트의 숫자·구간은 건드리지 않는다(이름 칸 HTML만 교체). 멱등이라 CI가
+    매 실행(도감 재생성 뒤) 돌려도 된다. 12월 2주차(w50)가 M-D 데이터 배포 2시간 전에 생성돼
+    히드런·라티오스 등이 사진·링크 없이 굳은 사고의 재발 방지."""
+    _, sprite = load_dex()
+    root = os.path.join(SITE, "meta")
+    fixed = 0
+    for slug in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+        fp = os.path.join(root, slug, "index.html")
+        if not os.path.isfile(fp):
+            continue
+        s = io.open(fp, encoding="utf-8").read()
+
+        def sub(m):
+            nonlocal fixed
+            k = html.unescape(m.group(1))
+            if not os.path.isdir(os.path.join(SITE, "pokedex", k)):
+                return m.group(0)
+            name = re.sub(r"<img[^>]*>", "", m.group(2))
+            img = f'<img src="/sprites/{esc(sprite[k])}" alt="" loading="lazy">' if k in sprite else ""
+            fixed += 1
+            return f'<a class="sp" href="/pokedex/{esc(k)}/">{img}{name}</a>'
+
+        t = _UNLINKED.sub(sub, s)
+        if t != s:
+            io.open(fp, "w", encoding="utf-8", newline="").write(t)
+            print(f"  relink meta/{slug}/")
+    print(f"OK — relink {fixed}곳")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--at", help="기준 시각 ISO (기본 지금, 예: 2026-09-21T00:30+09:00)")
@@ -650,7 +689,12 @@ def main():
                     help="이번 ISO 주차 리포트가 이미 있으면 아무것도 하지 않는다 (CI 4시간 실행용)")
     ap.add_argument("--relabel", action="store_true",
                     help="reports.json 의 주차 라벨을 현행 규칙으로 다시 계산하고 목록 페이지를 재생성한다")
+    ap.add_argument("--relink", action="store_true",
+                    help="이름만 남은(도감 미존재 당시) 포켓몬을 지금 도감 기준으로 sprite+링크로 바꾼다 (CI 매 실행, 도감 재생성 뒤)")
     a = ap.parse_args()
+    if a.relink:
+        relink()
+        return
     if a.relabel:
         relabel()
         return
