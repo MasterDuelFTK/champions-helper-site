@@ -1,5 +1,18 @@
 [
  {
+  "slug": "2026-w51",
+  "date": "2026-12-14",
+  "season": "Season M-9",
+  "period": "2026-12-09 21:15 (시즌 첫 집계) → 2026-12-14 00:09",
+  "label": "12월 3주차",
+  "year": 2026,
+  "singles_top1": "누리레느",
+  "doubles_top1": "고릴타",
+  "singles_riser": "팬텀 ▲7",
+  "doubles_riser": "곤율거니 ▲12",
+  "snapshots": 22
+ },
+ {
   "slug": "2026-w50",
   "date": "2026-12-09",
   "season": "Season M-9",
